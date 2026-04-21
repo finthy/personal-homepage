@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人主页</title>
+    <meta name="description" content="个人主页" />
+
+    <!-- Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-decor" aria-hidden="true">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="grid"></div>
+    </div>
+
+    <header class="header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="返回顶部">
+          <span class="brand-dot"></span>
+          <span id="brandName" class="brand-text">个人主页</span>
+        </a>
+
+        <nav class="nav">
+          <a href="#timeline">经历</a>
+          <a href="#skills">技能</a>
+          <a href="#education">教育</a>
+          <a href="#contact">联系</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="copyLinkBtn" class="btn ghost" type="button" title="复制当前链接">
+            复制链接
+          </button>
+          <button id="themeBtn" class="btn" type="button" title="切换亮/暗色模式">
+            <span id="themeBtnText">暗色</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="main">
+      <section class="container hero">
+        <div class="hero-left">
+          <div class="avatar-wrap">
+            <img id="avatarImg" class="avatar" src="./assets/avatar.jpeg" alt="头像" />
+            <div class="ring" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <p class="kicker">Hi, 我是</p>
+          <h1 id="name" class="h1">—</h1>
+          <p id="title" class="subtitle">—</p>
+          <p id="intro" class="lead">—</p>
+
+          <div class="hero-cards">
+            <div class="card">
+              <div class="card-title">个人信息</div>
+              <div id="personalInfo" class="card-body pre"></div>
+            </div>
+            <div class="card">
+              <div class="card-title">亮点概览</div>
+              <ul id="highlights" class="bullet"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline" class="container section">
+        <div class="section-head">
+          <h2 class="h2">工作 / 项目经历</h2>
+          <div class="segmented" role="tablist" aria-label="经历筛选">
+            <button class="seg on" data-filter="all" type="button">全部</button>
+            <button class="seg" data-filter="实习经历" type="button">实习</button>
+            <button class="seg" data-filter="项目经历" type="button">项目</button>
+          </div>
+        </div>
+
+        <div id="timelineList" class="timeline"></div>
+      </section>
+
+      <section id="skills" class="container section">
+        <div class="section-head">
+          <h2 class="h2">技能标签云</h2>
+          <div class="legend">
+            <span class="pill lv3">熟练</span>
+            <span class="pill lv2">掌握</span>
+            <span class="pill lv1">了解</span>
+          </div>
+        </div>
+        <div id="skillCloud" class="cloud"></div>
+        <div class="card mt16">
+          <div class="card-title">技能描述</div>
+          <div id="skillDetail" class="card-body pre"></div>
+        </div>
+      </section>
+
+      <section id="education" class="container section">
+        <div class="section-head">
+          <h2 class="h2">教育背景</h2>
+        </div>
+        <div id="eduCards" class="grid-cards"></div>
+      </section>
+
+      <section id="contact" class="container section">
+        <div class="section-head">
+          <h2 class="h2">联系方式</h2>
+        </div>
+        <div class="contact">
+          <div class="card">
+            <div class="card-title">Email</div>
+            <div id="emailList" class="card-body"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">GitHub / LinkedIn</div>
+            <div id="socialLinks" class="card-body"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">电话</div>
+            <div id="phoneList" class="card-body"></div>
+          </div>
+        </div>
+
+        <div class="card mt16">
+          <div class="card-title">个人分析</div>
+          <div id="about" class="card-body pre"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span class="muted">© <span id="year"></span> <span id="footerName"></span></span>
+          <span class="muted">Made with Inter + Gradient</span>
+        </div>
+      </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

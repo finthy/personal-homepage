@@ -1,0 +1,13 @@
+# 通用
+.DS_Store
+Thumbs.db
+
+# 临时/缓存
+*.log
+node_modules/
+dist/
+.vercel/
+
+# 提取出来的原始图片（保留 avatar 即可）
+assets/extracted_*
+
